@@ -6,7 +6,7 @@ export const BRZI_OPSEZI: { naziv: string; od: string; do: string }[] = [
   { naziv: "Posle posla", od: "18:00", do: "22:00" },
   { naziv: "Prepodne", od: "09:00", do: "13:00" },
   { naziv: "Popodne", od: "14:00", do: "18:00" },
-  { naziv: "Ceo dan", od: "09:00", do: "22:00" },
+  { naziv: "Ceo dan", od: "07:00", do: "24:00" },
 ];
 
 const SATI = Array.from({ length: 25 }, (_, i) => i); // 00..24

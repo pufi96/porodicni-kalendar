@@ -63,7 +63,7 @@ export async function obrisiSablonSlot(formData: FormData) {
   revalidatePath(`/g/${slug}`, "layout");
 }
 
-/** Brzi presetovi - zamenjuju ceo sablon, da se ne gomilaju duplikati. */
+/** Brzi presetovi zamenjuju termine za obuhvacene dane ili brisu ceo sablon. */
 export async function primeniPreset(formData: FormData) {
   const slug = String(formData.get("slug") ?? "");
   const memberId = String(formData.get("memberId") ?? "");
@@ -90,11 +90,12 @@ export async function primeniPreset(formData: FormData) {
     "obrisi": [],
   };
 
+  if (!Object.hasOwn(sabloni, preset)) return;
   const novi = sabloni[preset];
-  if (!novi) return;
+  const filterDana = preset === "obrisi" ? {} : { weekday: { in: novi.map((s) => s.weekday) } };
 
   await db.$transaction([
-    db.recurringSlot.deleteMany({ where: { memberId: mid } }),
+    db.recurringSlot.deleteMany({ where: { memberId: mid, ...filterDana } }),
     ...(novi.length
       ? [db.recurringSlot.createMany({ data: novi.map((s) => ({ ...s, memberId: mid })) })]
       : []),
